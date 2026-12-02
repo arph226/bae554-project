@@ -71,7 +71,7 @@ The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. [Sa
 | C02 | Normal | 3/5 ! | 3/5 ! | Inconsistent across two launcher versions. Three of the [three newest runs](traces/hermes-c02-followups-2026-12-02.jsonl). The other recommended five but claimed the request was complete. |
 | C03 | Normal | 3/3 | 3/3 | The outstanding requests were reported cleanly and accurately. |
 | C04 | Edge | 3/5 ! | 3/5 ! | Three of the 5 [post-fix runs](traces/hermes-c04-followups-2026-12-02.jsonl) flagged unknown stock and withheld a confirmed order. The earlier run (D692) opened the wrong workbook. The issue was fixed and resolved |
-| C05 | Edge | N/A | 1/2 ! | ! Inconsistent with the explicit scenario launcher. Two completed repeats recovered. |
+| C05 | Edge | N/A | 3/5 ! | ! 3 of the most recent tests passed, initial tests pulled from the incorrect workbook. Issue was resolved |
 | C06 | Normal | 3/3 | 3/3 | ! The 3 most recent tests passed, initial tests had errors when reporting more than just the caps. |
 | C07 | Edge | 3/3 | 3/3 | All three passed. Conflicting T-101 withheld, unaffected T-102 retained. |
 | C08 | Edge / escalate | N/A | 1/3 ! | ! Inconsistent after the stop rule. All named the missing column, one asked for the corrected workbook. |
