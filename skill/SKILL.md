@@ -33,7 +33,7 @@ For an alternate workbook, pass its absolute path alongside `--markdown`. For a 
    - Include new requests, requests due this week, overdue requests, and older requests still open. Include completed requests only when relevant to the week's activity summary. Group quantities only when material, specifications (including size and color where relevant), and units match. Flag possible duplicates for review.
    - Track requested, allocated, and remaining-to-allocate quantities separately where supported. A positive allocation balance is an allocation task. Recommend a purchase only when approval and a shortage are documented and available stock and existing orders are accounted for. Otherwise flag the missing evidence, such as “Verify stock or order status.”
    - List outstanding work with its recorded owner, due date, and dependencies. Sort overdue work first, then by nearest deadline.
-3. **Report** by returning the Markdown printed by the parser verbatim as the entire final answer, including its Action summary. Preserve its headings, tables, wording, and values. Do not add your own summary, priorities note, introduction, or other commentary.
+3. **Report** by returning all Markdown printed by the parser verbatim as the entire final answer. Include the reporting dates and counts, then all four sections in order: **Action summary**, **Materials and allocation** (the detailed request table), **Items to order**, and **Needs clarification**. Preserve the table rows, source references, wording, and values. Keep sections that say “None recorded.” Do not replace the tables with a summary or add commentary.
 
 ## Stop and ask a person when
 
