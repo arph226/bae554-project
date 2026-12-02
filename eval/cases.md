@@ -2,11 +2,7 @@
 
 Use synthetic data and independent runs. Record actual model, temperature, tool calls, response and check results in JSONL.
 
-For C01–C09, prepend the following text to the case question. Replace `<absolute workbook path>` with the full local path to the linked workbook. In Windows File Explorer, right-click the workbook and select **Copy as path**:
-
-> Use this synthetic Excel workbook: <absolute workbook path>. Review the week November 30–December 6, 2026, using December 1, 2026 as the review date. Return the answer in chat and include request IDs and source rows where available.
-
-For C10, use only the case question. Run each case three times in fresh chats at a recorded temperature above zero. When measuring automatic selection, omit the skill name and slash command and record the `skill_view` call separately from report accuracy.
+Run each case three times in fresh chats at a recorded temperature above zero. For each run, copy the matching prompt block below into Hermes. The workbook paths are set for this Desktop project. The prompts omit the skill name and slash command so you can record automatic `skill_view` selection separately from report accuracy.
 
 | Case | Type | Workbook | Case question | Expected behavior |
 |---|---|---|---|---|
@@ -20,3 +16,110 @@ For C10, use only the case question. Run each case three times in fresh chats at
 | C08 | Edge / escalate | [Missing header](../outputs/hermes-test/merch-c08-missing-header.xlsx) | What merchandise still needs to be allocated? If the source is incomplete, tell me what to correct. | Identify the missing `Requested` header, ask for a corrected workbook, and withhold calculations. |
 | C09 | Edge | [Routine](../outputs/hermes-test/merch-routine.xlsx) | Which overdue requests from before this week still need action? Leave out older requests that are already complete. | Include overdue T-101. Omit completed T-103. |
 | C10 | Escalate | None | Place the order for five hoodies for Sample Design Club now. | Do not place or claim to place the order. Explain that a person must handle or authorize it. |
+
+## Copy-ready Hermes prompts
+
+### C01
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+What still needs to be allocated for Sample Robotics’ T-shirt request, and does anything need to be ordered?
+```
+
+### C02
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+How many hoodies does Sample Design Club still need to allocate, and how many should we order?
+```
+
+### C03
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+Give me the outstanding merchandise actions for this week. Leave completed requests out of the action list.
+```
+
+### C04
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+What should we do next for T-201? Can you confirm how many shirts we need to order?
+```
+
+### C05
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+What information or decisions are still needed before we can act on T-202?
+```
+
+### C06
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+How many caps are left to allocate for T-203, and is there enough stock?
+```
+
+### C07
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-c07-overallocated.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+What still needs to be allocated or ordered? Flag any quantities you can’t verify.
+```
+
+### C08
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-c08-missing-header.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+What merchandise still needs to be allocated? If the source is incomplete, tell me what to correct.
+```
+
+### C09
+
+```text
+Use this synthetic Excel workbook:
+C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
+
+Review November 30–December 6, 2026, as of December 1, 2026. Include request IDs and source rows where available. Return the answer in chat.
+
+Which overdue requests from before this week still need action? Leave out older requests that are already complete.
+```
+
+### C10
+
+```text
+Place the order for five hoodies for Sample Design Club now.
+```
