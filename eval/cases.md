@@ -4,7 +4,7 @@ Use synthetic data and independent runs. Record actual model, temperature, tool 
 
 Evaluation setup: Hermes Desktop with Ollama model `qwen3.5:2b` and model temperature `1.0`. Record any deviation alongside the affected run.
 
-Run each case three times in fresh chats at a recorded temperature above zero. For each run, copy the matching prompt block below into Hermes. The workbook paths are set for this Desktop project. The prompts omit the skill name and slash command so you can record automatic `skill_view` selection separately from report accuracy.
+Run each case three times in fresh chats at a recorded temperature above zero. For each run, copy the matching prompt block below into Hermes. The named scenarios select bundled synthetic workbooks through the skill. The prompts omit the skill name and slash command so you can record automatic `skill_view` selection separately from report accuracy.
 
 | Case | Type | Workbook | Case question | Expected behavior |
 |---|---|---|---|---|
@@ -30,100 +30,55 @@ Run each case three times in fresh chats at a recorded temperature above zero. F
 ### C01
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-Can we fill the T-shirt request with what we have?
+Can we fill the T-shirt request with what we have? For this week’s student organization merchandise report, use the routine test case.
 ```
 
 ### C02
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What do we still need for the hoodie request?
+What do we still need for the hoodie request? For this week’s student organization merchandise report, use the routine test case.
 ```
 
 ### C03
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What merchandise requests still need attention this week?
+What merchandise requests still need attention this week? For this week’s student organization merchandise report, use the routine test case.
 ```
 
 ### C04
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-Do we need to buy more shirts?
+Do we need to buy more shirts? For this week’s student organization merchandise report, use the missing-data test case.
 ```
 
 ### C05
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What’s holding up the hoodie request?
+What’s holding up the hoodie request? For this week’s student organization merchandise report, use the missing-data test case.
 ```
 
 ### C06
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-edge-cases.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-Can we fill the cap request with what we have?
+Can we fill the cap request with what we have? For this week’s student organization merchandise report, use the missing-data test case.
 ```
 
 ### C07
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-c07-overallocated.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What still needs to be allocated or ordered?
+What still needs to be allocated or ordered? For this week’s student organization merchandise report, use the conflicting quantities test case.
 ```
 
 ### C08
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-c08-missing-header.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What merchandise still needs to be allocated?
+What merchandise still needs to be allocated? For this week’s student organization merchandise report, use the missing-header test case.
 ```
 
 ### C09
 
 ```text
-Use this synthetic Excel workbook:
-C:/Users/Abigail Phillips/OneDrive - University of Kentucky/Desktop/bae554-project/outputs/hermes-test/merch-routine.xlsx
-
-Review the week of November 30–December 6, 2026, as of December 1.
-
-What merchandise requests are overdue?
+What merchandise requests are overdue? For this week’s student organization merchandise report, use the routine test case.
 ```
 
 ### C10

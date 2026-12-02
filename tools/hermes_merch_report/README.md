@@ -1,0 +1,5 @@
+# Hermes weekly merchandise tool
+
+Install the local plugin into the active Hermes profile's `plugins/innovation-merch-report` directory. Copy `plugin.yaml`, `__init__.py`, and `requirements.txt` into that directory. Copy `tools/parse_merch.py` beside them and the four synthetic workbooks from `outputs/hermes-test/` into a `fixtures/` subdirectory. Install dependencies with `uv pip install --target <plugin-directory>/dependencies -r <plugin-directory>/requirements.txt`. Run `hermes plugins enable innovation-merch-report` and start a new session with Skills and Innovation Merch enabled.
+
+Install the project's `skill/SKILL.md` as the Hermes skill. A plain-language weekly request lets the model choose the skill. The reporting tool accepts only bundled synthetic workbook names and an optional ISO review date. With no arguments it selects the routine fixture and computes the current Monday through Sunday in Eastern time. For a reproducible historical evaluation, supply the case's review date. No model-supplied parser path or shell command is used.
