@@ -89,11 +89,11 @@
 - **What it did:** Hermes reported 5 shirts left to allocate for T-101 instead of 8. It correctly recommended ordering 5 hoodies for T-102, but said the allocation was complete and approval was pending.
 - **Step that broke:** Grounding. The report changed the allocation balance and approval status when restating the data. A coordinator could allocate too few shirts or delay an approved purchase.
 
-### Failure 2: [case id]
-- **Trace:** [link]
-- **What the model saw:**
-- **What it did:**
-- **Step that broke:**
+### Failure 2: Contradictory action summary (C01 and C02)
+- **Trace:** [Captured Hermes report](traces/failed-summary-grounding.json). This is manually captured output with the original prompt, settings, and tool calls unavailable.
+- **What the model saw:** The report concerned the synthetic routine workbook. The response reproduced the correct source quantities in its tables, including 8 shirts left to allocate and 5 hoodies to order.
+- **What it did:** Hermes appended a summary that called 8 shirts already allocated and described all 10 remaining hoodies as needing to be ordered, even though the order table correctly listed 5.
+- **Step that broke:** Grounding in the final response. The summary confused stock and allocation, and mixed up the remaining allocation with the purchase shortage. The parser now generates the action summary from the same values as the tables. The skill tells Hermes to return both verbatim. Local regression checks verify the corrected summary, and a fresh Hermes run is still needed.
 
 ### Change I made
 

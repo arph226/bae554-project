@@ -119,6 +119,30 @@ def render_report(summary):
 
     active = [row for row in summary["requests"] if not row["complete"]]
 
+    lines.extend(["", "## Action summary", ""])
+    if not active:
+        lines.append("No open requests recorded.")
+    for row in active:
+        remaining = row.get("left_to_allocate")
+        order = row.get("quantity_to_order")
+        stock = row["stock_available"]
+        issues = [issue for key, issue in row.items() if key.endswith("_issue")]
+        label = f'{cell(row["id"] or row["source"])} ({cell(row["item"])})'
+        if row["overdue"]:
+            label += " — Overdue"
+        if remaining is None:
+            action = "Allocation balance unavailable."
+        elif not issues and remaining > 0 and is_quantity(stock) and stock >= remaining:
+            action = f"Allocate {remaining} from the {stock} in stock. No purchase needed."
+        else:
+            action = f"{remaining} left to allocate."
+        if order is not None:
+            action += (f' {stock} in stock and {row["already_on_order"]} already on order. '
+                       f'Order {order} more.')
+        if issues:
+            action += " " + " ".join(issues)
+        lines.append(f"- **{label}:** {action}")
+
     def table(title, headers, rows):
         lines.extend(["", f"## {title}", ""])
         if not rows:
