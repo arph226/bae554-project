@@ -84,7 +84,10 @@
 
 ### Failure 1: Report grounding (C01 and C02)
 
-The synthetic routine workbook supplied two open requests. The first report showed 5 shirts left to allocate for T-101, although the source shows 20 requested and 12 allocated, leaving 8. It also described T-102 as awaiting approval and its allocation as complete. The source records approval and leaves 10 hoodies unallocated. The model correctly reported 5 hoodies to order. The failure occurred when the report restated the data. A coordinator relying on it could allocate too few shirts or delay an approved purchase. See the [before-and-after report evidence](traces/report-grounding-evidence.md).
+- **Trace:** [Before-and-after report evidence](traces/report-grounding-evidence.md) (manually captured report output).
+- **What the model saw:** The run used the synthetic routine workbook. Its source rows showed T-101 with 20 shirts requested and 12 allocated, and T-102 as approved with 10 hoodies left to allocate. The original tool output was not captured.
+- **What it did:** Hermes reported 5 shirts left to allocate for T-101 instead of 8. It correctly recommended ordering 5 hoodies for T-102, but said the allocation was complete and approval was pending.
+- **Step that broke:** Grounding. The report changed the allocation balance and approval status when restating the data. A coordinator could allocate too few shirts or delay an approved purchase.
 
 ### Failure 2: [case id]
 - **Trace:** [link]
