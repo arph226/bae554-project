@@ -26,9 +26,9 @@
 
 | Item | Your answer |
 |---|---|
-| Harness | [Hermes / approved website tool] |
-| Model | [e.g., qwen3.5:4b] |
-| Size | [parameters, e.g., 4B; for MoE give total and active] |
+| Harness | Hermes Desktop with a local Ollama backend |
+| Model | `qwen3.5:2b` |
+| Size | 2B parameters (model designation) |
 | Quantization | [e.g., Q4_K_M] |
 | Runs on | [your laptop / lab machine / cloud, with justification if cloud] |
 
@@ -60,7 +60,7 @@
 ## 5. Evaluation
 > 200–400 words plus the results table. Code goes in [`eval/`](eval/); saved runs in [`traces/`](traces/).
 
-**How I ran the cases:** [Through Hermes (batch or scripted) or a notebook that reproduces the agent with my skill text and tools. Model(s), temperature, number of repeats.]
+**How I ran the cases:** The routine demonstration was run in Hermes and scored manually. The model and temperature for that historical run were not captured. For the graded evaluation, the configured model is `qwen3.5:2b` with Ollama model temperature `1.0`. The plan is to run each case three times in fresh Hermes Desktop chats and record the exact prompt, model, temperature, tool calls, and response. The graded repeats are pending.
 
 **Test cases:** [Where they are, e.g., `eval/cases.json`. Total cases; which are edge cases; which should escalate or refuse.]
 

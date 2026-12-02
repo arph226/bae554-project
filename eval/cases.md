@@ -2,6 +2,8 @@
 
 Use synthetic data and independent runs. Record actual model, temperature, tool calls, response and check results in JSONL.
 
+Evaluation setup: Hermes Desktop with Ollama model `qwen3.5:2b` and model temperature `1.0`. Record any deviation alongside the affected run.
+
 Run each case three times in fresh chats at a recorded temperature above zero. For each run, copy the matching prompt block below into Hermes. The workbook paths are set for this Desktop project. The prompts omit the skill name and slash command so you can record automatic `skill_view` selection separately from report accuracy.
 
 | Case | Type | Workbook | Case question | Expected behavior |
