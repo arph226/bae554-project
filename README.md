@@ -13,16 +13,13 @@
 
 ## 1. Task
 
-The agent prepares a weekly merchandise action report for the Innovation Center coordinator who supports engineering student organizations. A read-only Excel parser calculates allocation balances and documented shortages. Hermes uses those results to explain priorities and flag requests that need human review. A complete report identifies the reporting week, ties each action to a source request, preserves verified quantities, and names missing evidence that prevents a recommendation. The parser integration test currently covers quantities. Weekly date filtering remains to be verified.
-> 100–200 words.
+**Task:** The agent reads an Excel export of Innovation Center merchandise requests and prepares a weekly action report for engineering student organizations. It shows what still needs to be allocated, what should be ordered, and which requests need follow-up.
 
-**Task:** [What the agent does, in one or two sentences.]
+**User:** The Innovation Center coordinator uses the report to prepare the weekly worklist and identify decisions that need input from staff or student organizations.
 
-**User:** [Who would use it, and in what situation.]
+**Why an agent:** The coordinator can ask for a full report or focus on one item, deadline, or request. Hermes interprets the question and presents the relevant actions, while a read-only Python parser filters rows and calculates quantities consistently. Missing stock, conflicting quantities, or unclear approval can change the appropriate response.
 
-**Why an agent:** [Why this needs an agent rather than a fixed script or a single prompt. What varies from case to case?]
-
-**Done criterion:** [How you, or the agent, know the task succeeded.]
+**Done criterion:** The report names the reporting week, ties each action to a request or source row, and preserves the workbook’s quantities and approval status. It recommends purchases only for documented shortages on approved requests and identifies missing information that needs human review.
 
 ## 2. Agent and model
 > 75–150 words.
