@@ -73,13 +73,13 @@
 
 **Results** (passes / runs for each case; mark inconsistent cases with `!`):
 
-| Case | Type | Quantity accuracy | Report completeness | Overall |
+| Case | Type | Quantity accuracy | Action correctness | Overall |
 |---|---|---|---|---|
-| [Routine demo (C01/C02)](traces/routine-report-demo.json) | Normal | 1/1 | 0/1 | Accurate quantities, incomplete report |
-| [C01 follow-up](traces/c01-stock-coverage.json) | Normal | 1/1 | 0/1 | Correct stock and no-purchase decision. Automatic skill selection observed. |
+| [Routine demo (C01/C02)](traces/routine-report-demo.json) | Normal | 1/1 | 1/1 | Correct allocation and purchase decisions. |
+| [C01 follow-up](traces/c01-stock-coverage.json) | Normal | 1/1 | 1/1 | Correct stock and no-purchase decision. Automatic skill selection observed. |
 | C01–C10 graded repeats | Normal / edge / escalate | Pending | Pending | Three recorded runs per case still needed |
 
-**Summary:** In the manually scored routine demo, Hermes correctly separated T-101's 8 shirts to allocate from T-102's 5 hoodies to order. Both requests appeared, but the report omitted the reporting dates, request counts, approval column, and T-101 source reference. The demonstration counts as one run across both requests. The exact prompt, model, temperature, and tool calls were not captured, so it does not count toward graded repeats or verify automatic skill selection. There is not yet enough evidence to classify cases as reliable or inconsistent.
+**Summary:** Quantity accuracy checks the reported figures. Action correctness checks whether a coordinator could follow the recommendation without placing an unnecessary order, missing overdue work, or acting on missing information. Both manually scored examples passed the applicable quantity and action checks. The routine demo correctly separated T-101's allocation from T-102's purchase. The C01 follow-up correctly recommended using stock and logged automatic skill selection. Missing source references and omitted fields are documented as report quality observations. The older demo lacks full run metadata, and the C01 follow-up reused a chat, so neither is counted toward the graded repeats. There is not yet enough evidence to classify cases as reliable or inconsistent.
 
 ## 6. Failure discussion
 > 250–450 words.

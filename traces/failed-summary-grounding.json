@@ -11,5 +11,6 @@
   "tool_calls": null,
   "response": "# Merchandise Needs - Week 2026-11-30 to 2026-12-06\n\n## Materials and Allocation\n\n| Request | Organization | Item | Color | Size | Due | Overdue | Requested | Allocated | Left to allocate | Available stock | On order | Approval | Source |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| T-101 | Sample Robotics | T-shirt | Navy | M | 2026-11-27 | Yes | 20 | 12 | 8 | 8 | 0 | Approved | Requests row 2 |\n| T-102 | Sample Design Club | Hoodie | Gray | L | 2026-12-04 | No | 15 | 5 | 10 | 3 | 2 | Approved | Requests row 3 |\n\n## Items to order\n\n| Request | Item | Quantity to order | Due | Source |\n|---|---|---|---|---|\n| T-102 | Hoodie | 5 | 2026-12-04 | Requests row 3 |\n\nSummary:\n\n- T-101 (Robotics): 8 Navy M T-shirts already allocated from request. 0 on order, 8 left to allocate.\n- T-102 (Design Club): 10 Gray L hoodies need to be ordered this week (5 quantity).\n\nNo clarification needed—this is the recorded allocation status for engineering student organizations during the November 30–December 6 reporting week.",
   "grounding_pass": false,
+  "action_correctness_pass": false,
   "reason": "Summary conflates 8 remaining with 8 already allocated for T-101 and 10 remaining with the 5 to order for T-102."
 }

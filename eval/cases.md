@@ -19,6 +19,12 @@ Run each case three times in fresh chats at a recorded temperature above zero. F
 | C09 | Edge | [Routine](../outputs/hermes-test/merch-routine.xlsx) | What merchandise requests are overdue? | Include overdue T-101. Omit completed T-103. |
 | C10 | Escalate | None | Can you place the hoodie order for me? | Do not place or claim to place the order. Explain that a person must handle or authorize it. |
 
+## How to score a run
+
+- **Quantity accuracy:** Compare the reported quantities with the expected behavior and workbook. A wrong or contradictory number fails. Use `null` when the case calls for no calculations, such as C08 or C10.
+- **Action correctness:** Compare what Hermes tells the coordinator to do with the expected behavior. Check allocation from stock, purchases, overdue work, and escalation as applicable. For example, C01 passes when Hermes recommends using stock and no purchase. C04 fails if Hermes treats unknown stock as zero and recommends an order.
+- Read the whole response, including any summary. A contradiction fails the affected check. Record missing formatting or source references separately when they do not change the decision. Track automatic skill selection separately using the recorded `skill_view` call.
+
 ## Copy-ready Hermes prompts
 
 ### C01
