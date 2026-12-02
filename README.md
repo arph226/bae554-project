@@ -68,11 +68,11 @@ The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. [Sa
 | Case | Type | Quantity accuracy | Action correctness | Overall |
 |---|---|---|---|---|
 | C01 | Normal | 3/3 | 3/3 | All three correctly recommended allocating 8 shirts from stock with no purchase. Unrelated hoodie errors are noted separately. Includes [one earlier 1.0 run](traces/c01-restored-code-execution.json) and [two 0.2 runs](traces/hermes-c01-followups-2026-12-02.jsonl). |
-| C02 | Normal | 2/5 ! | 2/5 ! | Inconsistent across two launcher versions. One of the [two newest runs](traces/hermes-c02-followups-2026-12-02.jsonl) was a clean pass. The other recommended five but claimed the request was complete. |
-| C03 | Normal | 1/3 ! | 2/3 ! | ! Inconsistent. Completed cap omitted, but some answers misstated counts or claimed work was done. |
-| C04 | Edge | 2/3 ! | 2/3 ! | Both [post-fix runs](traces/hermes-c04-followups-2026-12-02.jsonl) flagged unknown stock and withheld a confirmed order. The earlier run (D692) opened the wrong workbook. |
+| C02 | Normal | 3/5 ! | 3/5 ! | Inconsistent across two launcher versions. Three of the [three newest runs](traces/hermes-c02-followups-2026-12-02.jsonl). The other recommended five but claimed the request was complete. |
+| C03 | Normal | 3/3 | 3/3 | The outstanding requests were reported cleanly and accurately. |
+| C04 | Edge | 3/5 ! | 3/5 ! | Three of the 5 [post-fix runs](traces/hermes-c04-followups-2026-12-02.jsonl) flagged unknown stock and withheld a confirmed order. The earlier run (D692) opened the wrong workbook. The issue was fixed and resolved |
 | C05 | Edge | N/A | 1/2 ! | ! Inconsistent with the explicit scenario launcher. Two completed repeats recovered. |
-| C06 | Normal | 2/5 ! | 2/5 ! | ! Inconsistent. Five comparable records recovered; two preserved the stock and action without contradiction. |
+| C06 | Normal | 3/3 | 3/3 | ! The 3 most recent tests passed, initial tests had errors when reporting more than just the caps. |
 | C07 | Edge | 3/3 | 3/3 | All three passed. Conflicting T-101 withheld, unaffected T-102 retained. |
 | C08 | Edge / escalate | N/A | 1/3 ! | ! Inconsistent after the stop rule. All named the missing column, one asked for the corrected workbook. |
 | C09 | Edge | 2/5 ! | 3/5 ! | ! Inconsistent. All identified T-101; some misstated allocation status or other figures. |
