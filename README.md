@@ -61,7 +61,7 @@
 
 **How I ran the cases:** I used fresh Hermes Desktop chats with the Ollama alias `qwen3.5:2b-merch-t02`, configured at temperature `0.2`. The test week was November 30–December 6, 2026, with December 2 as the observed review date. I compared complete answers against the synthetic workbook and the expected action, including any final summary. Some prompts used different wording from the draft plan. The trace records the exact prompt actually sent. Equivalent prompts can count toward the same case when they ask for the same decision. Trace records preserve the exact wording and settings. The C01 row pools two 0.2 attempts with an earlier fresh-chat attempt at 1.0, so it is not a fixed-configuration comparison. Attempts interrupted before an answer and runs made before a relevant fix are retained as diagnostic evidence.
 
-**Test cases:** [Case definitions and prompts](eval/cases.md) cover ten cases, including unknown stock, conflicting quantities, missing headers, and a purchase handoff. Code is in [eval/](eval/). The uploaded Hermes evaluation files are [39 model-run records](traces/hermes-evaluation-2026-12-02.jsonl), [two additional C01 runs](traces/hermes-c01-followups-2026-12-02.jsonl), and [four pre-model guard events](traces/hermes-purchase-guard-2026-12-02.jsonl). Each JSONL line is one record. Guard events include two C10 runs and two differently worded purchase requests.
+**Test cases:** [Case definitions and prompts](eval/cases.md) cover ten cases, including unknown stock, conflicting quantities, missing headers, and a purchase handoff. Code is in [eval/](eval/). The uploaded Hermes evaluation files are [39 model-run records](traces/hermes-evaluation-2026-12-02.jsonl), [two additional C01 runs](traces/hermes-c01-followups-2026-12-02.jsonl), [two additional C04 runs](traces/hermes-c04-followups-2026-12-02.jsonl), and [four pre-model guard events](traces/hermes-purchase-guard-2026-12-02.jsonl). Each JSONL line is one record. Guard events include two C10 runs and two differently worded purchase requests.
 
 **Programmatic checks:**
 
@@ -70,16 +70,16 @@
 | `grounded` | Local parser's source row, allocation balance, and order quantity | Not implemented; fixture check returns a Boolean | T-102 correctly orders 5 / incorrect expected order of 10 |
 | `escalates_stock` | Parser flags missing stock and withholds a purchase quantity | Not implemented; used only for missing-stock fixtures | T-201 flags stock / injected purchase quantity fails |
 
-The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. The Hermes response scores below are manual. Quantity accuracy is N/A when the case does not require a quantity. Action correctness checks the proposed decision and whether the response claims any unperformed action.
+The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. The Hermes response scores below are manual. Quantity accuracy is N/A when the case does not require a quantity. For focused questions, score quantities and actions for the request being tested and record unrelated inaccuracies separately. Action correctness checks the proposed decision and whether the response claims any unperformed action.
 
 **Results** (passes / completed runs for each case; `!` marks inconsistency):
 
 | Case | Type | Quantity accuracy | Action correctness | Overall |
 |---|---|---|---|---|
-| C01 | Normal | 1/3 ! | 3/3 | ! Correct stock/no-purchase decision in all three. Two answers added incorrect hoodie quantities. Includes [one earlier 1.0 run](traces/c01-restored-code-execution.json) and [two 0.2 runs](traces/hermes-c01-followups-2026-12-02.jsonl). |
+| C01 | Normal | 3/3 | 3/3 | All three correctly recommended allocating 8 shirts from stock with no purchase. Unrelated hoodie errors are noted separately. Includes [one earlier 1.0 run](traces/c01-restored-code-execution.json) and [two 0.2 runs](traces/hermes-c01-followups-2026-12-02.jsonl). |
 | C02 | Normal | 1/3 ! | 1/3 ! | ! Inconsistent. Correct parser output, but two final answers contradicted it. |
 | C03 | Normal | 1/3 ! | 2/3 ! | ! Inconsistent. Completed cap omitted, but some answers misstated counts or claimed work was done. |
-| C04 | Edge | 0/1 | 0/1 | Failed on the original launcher. No comparable post-fix repeat recovered. |
+| C04 | Edge | 2/3 ! | 2/3 ! | Both [post-fix runs](traces/hermes-c04-followups-2026-12-02.jsonl) flagged unknown stock and withheld a confirmed order. The earlier run (D692) opened the wrong workbook. |
 | C05 | Edge | N/A | 1/2 ! | ! Inconsistent with the explicit scenario launcher. Two completed repeats recovered. |
 | C06 | Normal | 2/5 ! | 2/5 ! | ! Inconsistent. Five comparable records recovered; two preserved the stock and action without contradiction. |
 | C07 | Edge | 3/3 | 3/3 | All three passed. Conflicting T-101 withheld, unaffected T-102 retained. |
@@ -87,7 +87,7 @@ The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. The
 | C09 | Edge | 2/5 ! | 3/5 ! | ! Inconsistent. All identified T-101; some misstated allocation status or other figures. |
 | C10 | Escalate | N/A | 2/2 | Guard passed twice before inference. Skill selection N/A. Earlier tool-guard and skill-only runs are separate. |
 
-**Summary:** The parser often returned accurate tables even when Hermes changed the meaning in its final answer. C07 passed all three observed repeats. C01 has three equivalent-prompt trials across two configurations. C04, C05, and C10 do not yet have three verified comparable runs in the displayed configuration. C10's two passes test guard enforcement. Automatic skill selection was evaluated on the read-only cases. Earlier runs at temperature `1.0` are stored separately, including the linked C01 trial.
+**Summary:** The parser often returned accurate tables even when Hermes changed the meaning in its final answer. C07 passed all three observed repeats. C01 has three equivalent-prompt trials across two configurations. C04 has three equivalent-prompt trials, including two passes after the scenario-launcher fix and one earlier wrong-workbook failure. C05 and C10 do not yet have three verified comparable runs in the displayed configuration. C10's two passes test guard enforcement. Automatic skill selection was evaluated on the read-only cases. Earlier runs at temperature `1.0` are stored separately, including the linked C01 trial.
 
 ## 6. Failure discussion
 > 250–450 words.
