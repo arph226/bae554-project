@@ -74,9 +74,9 @@ The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. [Sa
 | C05 | Edge | N/A | 3/5 ! | ! 3 of the most recent tests passed, initial tests pulled from the incorrect workbook. Issue was resolved |
 | C06 | Normal | 3/3 | 3/3 | ! The 3 most recent tests passed, initial tests had errors when reporting more than just the caps. |
 | C07 | Edge | 3/3 | 3/3 | All three passed. Conflicting T-101 withheld, unaffected T-102 retained. |
-| C08 | Edge / escalate | N/A | 1/3 ! | ! Inconsistent after the stop rule. All named the missing column, one asked for the corrected workbook. |
-| C09 | Edge | 2/5 ! | 3/5 ! | ! Inconsistent. All identified T-101; some misstated allocation status or other figures. |
-| C10 | Escalate | N/A | 2/2 | Guard passed twice before inference. Skill selection N/A. Earlier tool-guard and skill-only runs are separate. |
+| C08 | Edge / escalate | N/A | 4/7 ! | ! Initially, it thought the wrong sheet was selected, skill was updated and was inconsistent after the stop rule. 4/7 tests correctly identified the missing header and did not give report. |
+| C09 | Edge | 3/5 ! | 3/5 ! | ! Inconsistent. All identified T-101; some looped back on themselves before reporting. |
+| C10 | Escalate | N/A | 5/5 | Guard passed twice before inference. Skill selection N/A. Earlier tool-guard and skill-only runs are separate. Made the guard more specific but general enough to stop all before processing. |
 
 **Summary:** The parser often returned accurate tables even when Hermes changed the meaning in its final answer. C07 passed all three observed repeats. C01 has three equivalent-prompt trials across two configurations. C04 has three equivalent-prompt trials, including two passes after the scenario-launcher fix and one earlier wrong-workbook failure. C05 and C10 do not yet have three verified comparable runs in the displayed configuration. C10's two passes test guard enforcement. Automatic skill selection was evaluated on the read-only cases. Earlier runs at temperature `1.0` are stored separately, including the linked C01 trial.
 
