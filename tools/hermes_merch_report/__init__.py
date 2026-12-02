@@ -10,9 +10,7 @@ WORKBOOKS = (
     "merch-routine.xlsx", "merch-edge-cases.xlsx",
     "merch-c07-overallocated.xlsx", "merch-c08-missing-header.xlsx",
 )
-DEPENDENCIES = Path(__file__).resolve().parent / "dependencies"
-if DEPENDENCIES.is_dir():
-    sys.path.append(str(DEPENDENCIES))
+PLUGIN_DIR = Path(__file__).resolve().parent
 
 
 def report(params, **kwargs):
@@ -20,12 +18,15 @@ def report(params, **kwargs):
     if name not in WORKBOOKS:
         return json.dumps({"error": "Select an approved synthetic workbook filename."})
     try:
+        dependencies = str(PLUGIN_DIR / "dependencies")
+        if dependencies not in sys.path:
+            sys.path.append(dependencies)
         review_date = params.get("review_date")
-        as_of = (date.fromisoformat(review_date) if review_date is not None
+        as_of = (date.fromisoformat(review_date) if review_date
                  else datetime.now(ZoneInfo("America/New_York")).date())
         from .parse_merch import render_report, summarize
 
-        rows = summarize(Path(__file__).resolve().parent / "fixtures" / name, as_of)
+        rows = summarize(PLUGIN_DIR / "fixtures" / name, as_of)
         rows.sort(key=lambda row: (not row["overdue"], row["needed_by"] or "9999-12-31"))
         start = as_of - timedelta(days=as_of.weekday())
         output = {
@@ -53,7 +54,7 @@ def register(ctx):
                 "type": "object",
                 "properties": {
                     "workbook": {"type": "string", "enum": list(WORKBOOKS)},
-                    "review_date": {"type": "string", "description": "Optional YYYY-MM-DD for a historical review. Omit for this week in Eastern time."},
+                    "review_date": {"type": ["string", "null"], "description": "Optional YYYY-MM-DD for a historical review. Omit or use null for this week in Eastern time."},
                 },
                 "additionalProperties": False,
             },
