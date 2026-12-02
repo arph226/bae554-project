@@ -1,0 +1,3 @@
+name: merch-purchase-guard
+version: "1.0.0"
+description: Prevent report execution on explicit student organization merchandise purchase requests.

@@ -1,0 +1,6 @@
+# Sanitized settings for the evaluation. Merge only the model fields into
+# the existing Hermes config. The original provider name is installation-specific.
+model:
+  default: qwen3.5:2b-merch-t02
+  base_url: http://127.0.0.1:11434/v1
+# Ollama sampling is configured in Modelfile.eval, not in this YAML.
