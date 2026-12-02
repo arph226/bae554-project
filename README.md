@@ -1,6 +1,6 @@
 # Innovation Center Weekly Merchandise Report
 
-**BAE 554 Final Project · Fall 2026 · [Your name]**
+**BAE 554 Final Project · Fall 2026 · Abby Phillips**
 
 > **How to use this template:** copy it into your repository as `README.md`. Keep the section headings and their order. Replace every `[bracketed]` prompt and delete the guidance lines that start with `>`. Word ranges are for the prose in each section; tables and code blocks don't count.
 
