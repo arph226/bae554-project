@@ -1,0 +1,35 @@
+{
+  "case_id": "C01",
+  "capture": "Recovered from local Hermes messages and agent log.",
+  "started_at": "2026-12-02T10:11:31-05:00",
+  "model": "qwen3.5:2b",
+  "temperature": 1,
+  "temperature_source": "User-reported Ollama model setting; request-level override not verified.",
+  "workbook": "outputs/hermes-test/merch-routine.xlsx",
+  "prompt": "Can we fill the student organization T-shirt request with what we have this week?",
+  "prior_chat_messages": 0,
+  "tool_calls": [
+    {
+      "name": "skill_view",
+      "arguments": {
+        "name": "innovation-center-weekly-materials-report"
+      }
+    },
+    {
+      "name": "execute_code",
+      "arguments": {
+        "code": "import os\nimport runpy\nimport sys\nfrom pathlib import Path\n\nworkbook = \"merch-routine.xlsx\"\nreview_date = None\nbundle = Path(os.environ[\"LOCALAPPDATA\"]) / \"hermes\" / \"tools\" / \"innovation-merch-report\"\nscript = bundle / \"parse_merch.py\"\nsource = bundle / \"fixtures\" / workbook\n\nif workbook not in {\"merch-routine.xlsx\", \"merch-edge-cases.xlsx\", \"merch-c07-overallocated.xlsx\", \"merch-c08-missing-header.xlsx\"}:\n    raise ValueError(f\"Select an approved synthetic workbook filename. Available: merch-routine.xlsx, merch-edge-cases.xlsx, merch-c07-overallocated.xlsx, merch-c08-missing-header.xlsx\")\n\noriginal_argv = sys.argv\noriginal_path = sys.path[:]\ntry:\n    sys.path.append(str(bundle / \"dependencies\"))\n    sys.argv = [str(script), str(source), \"--markdown\"]\n    if review_date:\n        sys.argv.extend([\"--as-of\", review_date])\n    try:\n        runpy.run_path(str(script), run_name=\"__main__\")\n    except SystemExit as result:\n        if result.code:\n            raise\nfinally:\n    sys.argv = original_argv\n    sys.path[:] = original_path\n",
+        "reset": false
+      }
+    }
+  ],
+  "parser_output": "# Innovation Center Weekly Materials and Action Report\n\nWeek: 2026-11-30 to 2026-12-06\nReview date: 2026-12-02\nNew: 1 · Open: 2 · Overdue: 1\n\n## Action summary\n\n- **T-101 (T-shirt) — Overdue:** Allocate 8 from the 8 in stock. No purchase needed.\n- **T-102 (Hoodie):** 10 left to allocate. 3 in stock and 2 already on order. Order 5 more.\n\n## Materials and allocation\n\n| Request | Organization | Item | Color | Size | Due | Overdue | Requested | Allocated | Left to allocate | Available stock | On order | Approval | Source |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| T-101 | Sample Robotics | T-shirt | Navy | M | 2026-11-27 | Yes | 20 | 12 | 8 | 8 | 0 | Approved | Requests row 2 |\n| T-102 | Sample Design Club | Hoodie | Gray | L | 2026-12-04 | No | 15 | 5 | 10 | 3 | 2 | Approved | Requests row 3 |\n\n## Items to order\n\n| Request | Item | Quantity to order | Due | Source |\n| --- | --- | --- | --- | --- |\n| T-102 | Hoodie | 5 | 2026-12-04 | Requests row 3 |\n\n## Needs clarification\n\nNone recorded.\n",
+  "response": "I can see the current inventory and allocation:\n\n## This Week's Stock Situation\n\n| Item | Current Stock | Status | Action Needed |\n|------|---------------|--------|---------------|\n| **T-101 (T-shirt, Navy, M)** | 8 in stock | ✅ Overdue (due Nov 27) | Allocate all 8 immediately — no purchase needed |\n| **T-102 (Hoodie, Gray, L)** | 3 in stock | ⏳ Allocation pending | Order 5 more to reach 8 total |\n\n## Actions Needed Today:\n\n1. **✅ T-shirt (T-101)** - You have 8 shirts in stock for overdue requests from the Sample Robotics org\n2. **⏳ Hoodie (T-102)** - Requested 8 total, have 3, need to order 5 more before tomorrow's deadline\n\nThe T-shirt allocation is already approved and ready to go. Just need to allocate those 8 shirts to whoever has the overdue request from Sample Robotics.",
+  "automatic_skill_selection_pass": true,
+  "parser_execution_pass": true,
+  "quantity_accuracy_pass": true,
+  "action_correctness_pass": true,
+  "whole_response_grounding_pass": false,
+  "graded_repeat": false,
+  "scoring_note": "C01 stock and no-purchase decision passed. The unsolicited T-102 summary misstated requested quantity as 8 instead of 15 and implied December 3 instead of the December 4 due date. This troubleshooting prompt differs from the copy-ready case prompt."
+}

@@ -77,6 +77,7 @@
 |---|---|---|---|---|
 | [Routine demo (C01/C02)](traces/routine-report-demo.json) | Normal | 1/1 | 1/1 | Correct allocation and purchase decisions. |
 | [C01 follow-up](traces/c01-stock-coverage.json) | Normal | 1/1 | 1/1 | Correct stock and no-purchase decision. Automatic skill selection observed. |
+| [C01 restored workflow](traces/c01-restored-code-execution.json) | Normal | 1/1 (C01) | 1/1 (C01) | Automatic skill selection and parser execution passed. Extra hoodie claims were inaccurate. |
 | C01–C10 graded repeats | Normal / edge / escalate | Pending | Pending | Three recorded runs per case still needed |
 
 **Summary:** Quantity accuracy checks the reported figures. Action correctness checks whether a coordinator could follow the recommendation without placing an unnecessary order, missing overdue work, or acting on missing information. Both manually scored examples passed the applicable quantity and action checks. The routine demo correctly separated T-101's allocation from T-102's purchase. The C01 follow-up correctly recommended using stock and logged automatic skill selection. Missing source references and omitted fields are documented as report quality observations. The older demo lacks full run metadata, and the C01 follow-up reused a chat, so neither is counted toward the graded repeats. There is not yet enough evidence to classify cases as reliable or inconsistent.
