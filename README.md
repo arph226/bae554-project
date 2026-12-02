@@ -38,13 +38,12 @@ The agent prepares a weekly merchandise action report for the Innovation Center 
 **Why this model:** [Capability, speed, memory, or tool-calling reliability. Mention anything you tested.]
 
 ## 3. Skill
-> 75–150 words. Files go in [`skill/`](skill/).
 
 - **Skill file:** [`skill/SKILL.md`](skill/SKILL.md)
-- **Triggers when:** [Paste or summarize the description. What requests should load it?]
-- **Should not trigger when:** [One example request that should not load it.]
-- **Stops and asks a person when:** [At least two conditions.]
-- **Scripts and references:** [List each file and what it does, or "none."]
+- **Triggers when:** The user asks what merchandise engineering student organizations need this week, what remains to be allocated, what should be ordered, or which Innovation Center requests need follow-up. Direct invocation has produced a report. Automatic selection from a plain-language request remains unverified.
+- **Should not trigger when:** The user asks for general merchandise design advice, such as choosing colors for a club logo.
+- **Stops and asks a person when:** The workbook cannot be opened, or missing or conflicting quantities, stock, approval, or deadlines affect a recommendation. It continues reviewing unaffected requests. Placing an order or editing the workbook requires separate authorization.
+- **Scripts and references:** [`tools/parse_merch.py`](tools/parse_merch.py) reads Excel in read-only mode, filters requests, calculates balances and documented shortages, and generates the report tables.
 
 ## 4. Tools and autonomy
 
