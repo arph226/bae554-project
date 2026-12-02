@@ -167,13 +167,48 @@ def render_report(summary):
     return "\n".join(lines)
 
 
+def render_request(summary, query):
+    key = query.strip().casefold()
+    rows = [row for row in summary["requests"]
+            if key in {str(row["id"]).casefold(), str(row["item"]).casefold()}]
+    lines = ["# Merchandise request", "",
+             f"Week: {summary['week_start']} to {summary['week_end']}",
+             f"Review date: {summary['as_of']}"]
+    if not rows:
+        return "\n".join(lines + ["", "No matching request. Confirm the item or request ID."])
+    labels = {"approval": "Approval", "needed_by": "Due", "requested": "Requested",
+              "allocated": "Already allocated", "left_to_allocate": "Left to allocate",
+              "stock_available": "Available stock", "already_on_order": "Already on order"}
+    for row in rows:
+        lines.extend(["", f"## {row['id']} — {row['item']} ({row['organization']})"])
+        for field, label in labels.items():
+            value = row.get(field)
+            lines.append(f"- {label}: {'Not provided' if value is None else value}")
+        if row["overdue"]:
+            lines.append("- Status: Overdue.")
+        issues = [issue for name, issue in row.items() if name.endswith("_issue")]
+        if "quantity_to_order" in row:
+            lines.append(f"- Recommended purchase: Order {row['quantity_to_order']} more.")
+        elif issues:
+            lines.append("- Recommended purchase: Withheld pending clarification.")
+        else:
+            lines.append("- Recommended purchase: None.")
+        if issues:
+            lines.append("- Needs clarification: " + " ".join(issues))
+        lines.append(f"- Source: {row['source']}")
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", nargs="?", type=Path, help="Path to a local .xlsx workbook")
     parser.add_argument("--weekly", action="store_true", help="Produce a weekly report summary")
     parser.add_argument("--markdown", action="store_true", help="Render verified weekly Markdown tables")
     parser.add_argument("--as-of", type=date.fromisoformat, help="Review date in YYYY-MM-DD format")
+    parser.add_argument("--request", help="Show only an exact request ID or item in the Markdown report")
     args = parser.parse_args()
+    if args.request is not None and not args.markdown:
+        parser.error("--request requires --markdown")
     try:
         if args.weekly or args.markdown or args.workbook is None or args.as_of:
             demo = args.workbook is None
@@ -189,7 +224,12 @@ def main():
                       "open_count": sum(not row["complete"] for row in rows), "requests": rows}
         else:
             output = summarize(args.workbook)
-        print(render_report(output) if args.markdown else json.dumps(output, separators=(",", ":")))
+        if args.request is not None:
+            print(render_request(output, args.request))
+        elif args.markdown:
+            print(render_report(output))
+        else:
+            print(json.dumps(output, separators=(",", ":")))
     except (OSError, ValueError, InvalidFileException, BadZipFile, ZoneInfoNotFoundError) as error:
         print(f"Could not parse workbook: {error}", file=sys.stderr)
         return 1

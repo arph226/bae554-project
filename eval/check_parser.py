@@ -61,5 +61,19 @@ class ParserChecks(unittest.TestCase):
                       action_summary("edge-cases"))
 
 
+    def test_focused_hoodie_report_separates_orders(self):
+        report = check_output([
+            sys.executable, str(ROOT / "tools/parse_merch.py"),
+            str(ROOT / "outputs/hermes-test/merch-routine.xlsx"),
+            "--markdown", "--request", "Hoodie", "--as-of", "2026-12-02",
+        ], encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"})
+        for expected in ("Week: 2026-11-30 to 2026-12-06", "Due: 2026-12-04",
+                         "Left to allocate: 10", "Already on order: 2",
+                         "Recommended purchase: Order 5 more."):
+            self.assertIn(expected, report)
+        self.assertNotIn("T-101", report)
+        self.assertNotIn("Order placed", report)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
