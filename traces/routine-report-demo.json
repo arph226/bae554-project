@@ -1,0 +1,17 @@
+{
+  "capture": "User-pasted Hermes output, Markdown spacing normalized; one demonstration run, not a graded repeat.",
+  "related_cases": [
+    "C01",
+    "C02"
+  ],
+  "workbook": "outputs/hermes-test/merch-routine.xlsx",
+  "prompt": null,
+  "model": null,
+  "temperature": null,
+  "tool_calls": null,
+  "response": "## Action Summary\n\n- T-101 (T-shirt) - Overdue: Allocate 8 from the 8 in stock. No purchase needed.\n- T-102 (Hoodie): 10 left to allocate. 3 in stock and 2 already on order. Order 5 more.\n\n## Materials and Allocation\n\n| Request | Organization | Item | Color | Size | Due | Overdue | Requested | Allocated | Left to Allocate | Available Stock | On Order |\n| ------- | ------------ | ---- | ----- | ---- | --- | ------- | --------- | --------- | ---------------- | --------------- | -------- |\n| T-101 | Sample Robotics | T-shirt | Navy | M | 2026-11-27 | Yes | 20 | 12 | 8 | 8 | 0 |\n| T-102 | Sample Design Club | Hoodie | Gray | L | 2026-12-04 | No | 15 | 5 | 10 | 3 | 2 |\n\n## Items to Order\n\n- T-102 (Hoodie) for Sample Design Club: Order 5 more in gray size L, due Dec 4, source \"Requests row 3\"\n\n## Status: No clarification needed",
+  "quantity_accuracy_pass": true,
+  "completeness_pass": false,
+  "automatic_skill_selection_pass": null,
+  "reason": "Correctly reports 8 shirts to allocate from stock and 5 hoodies to order out of 10 remaining. Omits reporting dates, request counts, approval column, and T-101 source reference."
+}

@@ -73,11 +73,12 @@
 
 **Results** (passes / runs for each case; mark inconsistent cases with `!`):
 
-| Case | Type | [Check 1] | [Check 2] | Overall |
+| Case | Type | Quantity accuracy | Report completeness | Overall |
 |---|---|---|---|---|
-| [case id] | [normal / edge / escalate] | [3/3] | [2/3 !] | [reliable / inconsistent / always fails] |
+| [Routine demo (C01/C02)](traces/routine-report-demo.json) | Normal | 1/1 | 0/1 | Accurate quantities, incomplete report |
+| C01–C10 graded repeats | Normal / edge / escalate | Pending | Pending | Three recorded runs per case still needed |
 
-**Summary:** [Overall pass rates. Which cases are reliable, always failing, or inconsistent? Did any check disagree with your own judgment after reading a trace?]
+**Summary:** In the manually scored routine demo, Hermes correctly separated T-101's 8 shirts to allocate from T-102's 5 hoodies to order. Both requests appeared, but the report omitted the reporting dates, request counts, approval column, and T-101 source reference. The demonstration counts as one run across both requests. The exact prompt, model, temperature, and tool calls were not captured, so it does not count toward graded repeats or verify automatic skill selection. There is not yet enough evidence to classify cases as reliable or inconsistent.
 
 ## 6. Failure discussion
 > 250–450 words.
