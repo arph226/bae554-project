@@ -1,0 +1,29 @@
+{
+  "case_id": "C01",
+  "capture": "Recovered from local Hermes messages and agent log.",
+  "started_at": "2026-12-01T21:13:32-05:00",
+  "model": "qwen3.5:2b",
+  "temperature": 1,
+  "temperature_source": "User-reported Ollama model setting; request-level override not verified.",
+  "workbook": "outputs/hermes-test/merch-routine.xlsx",
+  "prompt": "Can we fill the T-shirt request with what we have?",
+  "prior_chat_messages": 2,
+  "tool_calls": [
+    {
+      "name": "skill_view",
+      "arguments": {
+        "name": "innovation-center-weekly-materials-report"
+      }
+    },
+    {
+      "name": "execute_code",
+      "arguments_summary": "Ran tools/parse_merch.py --markdown with the default synthetic workbook."
+    }
+  ],
+  "response": "Based on the current materials report, here's what we have:\n\n**T-101 (Sample Robotics - T-shirt):**\n- **Available stock:** 8 in inventory\n- **Overdue:** Yes (due 2026-11-27)\n- **Requested quantity:** 20\n- **Status:** Can fulfill the entire request using existing stock\n\nSo for this overdue T-shirt request, we have exactly what's needed to fulfill it. No purchase is necessary - we're simply allocating from available inventory. The allocation will go to the Sample Robotics organization.",
+  "automatic_skill_selection_pass": true,
+  "quantity_accuracy_pass": true,
+  "completeness_pass": false,
+  "graded_repeat": false,
+  "scoring_note": "Core C01 decision passed: 8 in stock can cover the outstanding balance and no purchase is needed. The answer does not explicitly state 12 already allocated or 8 remaining, and does not cite the source row. This was a retry in the same chat, not a fresh-chat graded repeat."
+}
