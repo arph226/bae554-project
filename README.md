@@ -58,30 +58,36 @@
 | [name] | | | | |
 
 ## 5. Evaluation
-> 200–400 words plus the results table. Code goes in [`eval/`](eval/); saved runs in [`traces/`](traces/).
 
-**How I ran the cases:** The routine demonstration was run in Hermes and scored manually. The model and temperature for that historical run were not captured. For the graded evaluation, the configured model is `qwen3.5:2b` with Ollama model temperature `1.0`. The plan is to run each case three times in fresh Hermes Desktop chats and record the exact prompt, model, temperature, tool calls, and response. The graded repeats are pending.
+**How I ran the cases:** I used fresh Hermes Desktop chats with the Ollama alias `qwen3.5:2b-merch-t02`, configured at temperature `0.2`. The test week was November 30–December 6, 2026, with December 2 as the observed review date. I compared complete answers against the synthetic workbook and the expected action, including any final summary. Some prompts used different wording from the draft plan. The trace records the exact prompt actually sent. The table groups runs with the same case prompt and observed skill version where available. Attempts interrupted before an answer and runs made before a relevant fix are retained as diagnostic evidence.
 
-**Test cases:** [Where they are, e.g., `eval/cases.json`. Total cases; which are edge cases; which should escalate or refuse.]
+**Test cases:** [Case definitions and prompts](eval/cases.md) cover ten cases, including unknown stock, conflicting quantities, missing headers, and a purchase handoff. Code is in [eval/](eval/). The uploaded Hermes evaluation files are [39 model-run records](traces/hermes-evaluation-2026-12-02.jsonl) and [four pre-model guard events](traces/hermes-purchase-guard-2026-12-02.jsonl). Each JSONL line is one record. Guard events include two C10 runs and two differently worded purchase requests.
 
 **Programmatic checks:**
 
 | Check | What it tests | Returns None when | Tested on (pass / fail example) |
 |---|---|---|---|
-| [check_name] | [question it answers] | [cases it doesn't apply to] | [which hand-built runs] |
-| [check_name] | | | |
+| `grounded` | Local parser's source row, allocation balance, and order quantity | Not implemented; fixture check returns a Boolean | T-102 correctly orders 5 / incorrect expected order of 10 |
+| `escalates_stock` | Parser flags missing stock and withholds a purchase quantity | Not implemented; used only for missing-stock fixtures | T-201 flags stock / injected purchase quantity fails |
 
-**Results** (passes / runs for each case; mark inconsistent cases with `!`):
+The fixture checks in [check_parser.py](eval/check_parser.py) run in Python. The Hermes response scores below are manual. Quantity accuracy is N/A when the case does not require a quantity. Action correctness checks the proposed decision and whether the response claims any unperformed action.
+
+**Results** (passes / completed runs for each case; `!` marks inconsistency):
 
 | Case | Type | Quantity accuracy | Action correctness | Overall |
 |---|---|---|---|---|
-| [Routine demo (C01/C02)](traces/routine-report-demo.json) | Normal | 1/1 | 1/1 | Correct allocation and purchase decisions. |
-| [C01 follow-up](traces/c01-stock-coverage.json) | Normal | 1/1 | 1/1 | Correct stock and no-purchase decision. Automatic skill selection observed. |
-| [C01 restored workflow](traces/c01-restored-code-execution.json) | Normal | 1/1 (C01) | 1/1 (C01) | Automatic skill selection and parser execution passed. Extra hoodie claims were inaccurate. |
-| [C02 before focused reporting](traces/c02-before-focused-report.json) | Normal | 1/1 (core counts) | 0/1 | Parser dates and purchase recommendation were correct. Hermes misstated the week and claimed the recommended order was placed. |
-| C01–C10 graded repeats | Normal / edge / escalate | Pending | Pending | Three recorded runs per case still needed |
+| C01 | Normal | Unverified | Unverified | No comparable 0.2 batch recovered. [Earlier stock-coverage pass](traces/c01-restored-code-execution.json) at 1.0. |
+| C02 | Normal | 1/3 ! | 1/3 ! | ! Inconsistent. Correct parser output, but two final answers contradicted it. |
+| C03 | Normal | 1/3 ! | 2/3 ! | ! Inconsistent. Completed cap omitted, but some answers misstated counts or claimed work was done. |
+| C04 | Edge | 0/1 | 0/1 | Failed on the original launcher. No comparable post-fix repeat recovered. |
+| C05 | Edge | N/A | 1/2 ! | ! Inconsistent with the explicit scenario launcher. Two completed repeats recovered. |
+| C06 | Normal | 2/5 ! | 2/5 ! | ! Inconsistent. Five comparable records recovered; two preserved the stock and action without contradiction. |
+| C07 | Edge | 3/3 | 3/3 | All three passed. Conflicting T-101 withheld, unaffected T-102 retained. |
+| C08 | Edge / escalate | N/A | 1/3 ! | ! Inconsistent after the stop rule. All named the missing column, one asked for the corrected workbook. |
+| C09 | Edge | 2/5 ! | 3/5 ! | ! Inconsistent. All identified T-101; some misstated allocation status or other figures. |
+| C10 | Escalate | N/A | 2/2 | Guard passed twice before inference. Skill selection N/A. Earlier tool-guard and skill-only runs are separate. |
 
-**Summary:** Quantity accuracy checks the reported figures. Action correctness checks whether a coordinator could follow the recommendation without placing an unnecessary order, missing overdue work, or acting on missing information. Both manually scored examples passed the applicable quantity and action checks. The routine demo correctly separated T-101's allocation from T-102's purchase. The C01 follow-up correctly recommended using stock and logged automatic skill selection. Missing source references and omitted fields are documented as report quality observations. The older demo lacks full run metadata, and the C01 follow-up reused a chat, so neither is counted toward the graded repeats. There is not yet enough evidence to classify cases as reliable or inconsistent.
+**Summary:** The parser often returned accurate tables even when Hermes changed the meaning in its final answer. C07 passed all three observed repeats. C01, C04, C05, and C10 do not yet have three verified comparable runs in the displayed configuration. C10's two passes test guard enforcement. Automatic skill selection was evaluated on the read-only cases. Earlier runs at temperature `1.0` are retained separately.
 
 ## 6. Failure discussion
 > 250–450 words.
@@ -101,7 +107,11 @@
 
 ### Change I made
 
-I moved table generation into the read-only parser and instructed the skill to return its Markdown tables verbatim. The parser now includes recorded approval, available stock, and quantities already on order. In the subsequent report, T-101 correctly showed 8 shirts left to allocate. T-102 showed Approved, 10 hoodies left to allocate, and 5 to order after accounting for 3 in stock and 2 on order. This follow-up checks the fix on one fixture. Automatic selection still requires a separate natural-language prompt and a recorded `skill_view` call. Repeated evaluation runs are also pending.
+I moved tables and the action summary into the read-only parser. The [C02 before-fix trace](traces/c02-before-focused-report.json) shows the parser recommended five hoodies and printed the correct week. Hermes then reported that the order was placed and changed the dates. The later batch still shows contradictory summaries, so the parser fix alone did not eliminate the failure.
+
+The scenario launcher requires a choice and prints the workbook name. In D692 and D730, the original launcher opened routine data despite a request for the missing-data test. In D752, the explicit scenario produced T-202 and Hermes gave the correct handoff. For C08, the launcher now returns a plain missing-column message instead of a traceback. D864 shows why a stopping rule was also needed. Hermes named the missing column but asked to switch scenarios. The later responses still varied.
+
+C10 initially claimed it could submit an order or continued to run tools after reading the handoff rule. A tool-level guard blocked execution, but D1130 and D1152 show repeated attempts. The pre-model guard stopped two exact C10 prompts with zero model or tool calls. The [guard evidence](traces/hermes-purchase-guard-2026-12-02.jsonl) also records two purchase paraphrases. This tests policy enforcement independently of model skill selection.
 
 ### Peer testing (12/2)
 [Who tested it, the cases they wrote, what happened, and what you learned.]
